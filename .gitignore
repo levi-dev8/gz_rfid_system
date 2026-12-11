@@ -1,0 +1,7 @@
+build/
+install/
+log/
+.vscode/
+compile_commands.json
+*.swp
+__pycache__/

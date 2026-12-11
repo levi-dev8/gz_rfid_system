@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<robot name="agv_rover">
+
+  <!-- ========================================================= -->
+  <!-- BASE CHASSIS                                              -->
+  <!-- ========================================================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.155" rpy="0 0 0"/>
+      <mass value="10.0"/>
+      <inertia
+        ixx="0.1633" ixy="0" ixz="0"
+        iyy="0.3625" iyz="0"
+        izz="0.4333"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0.155" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.6 0.4 0.15"/>
+      </geometry>
+      <material name="chassis_material">
+        <color rgba="0.15 0.35 0.75 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.155" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.6 0.4 0.15"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================================= -->
+  <!-- FRONT LEFT WHEEL                                          -->
+  <!-- ========================================================= -->
+  <joint name="FLW" type="continuous">
+    <parent link="base_link"/>
+    <child link="FL_wheel"/>
+    <origin xyz="-0.2 -0.22 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" velocity="10"/>
+  </joint>
+
+  <link name="FL_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.00103" ixy="0" ixz="0"
+        iyy="0.00103" iyz="0"
+        izz="0.0016"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.05 0.05 0.05 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================================= -->
+  <!-- BACK LEFT WHEEL                                           -->
+  <!-- ========================================================= -->
+  <joint name="BLW" type="continuous">
+    <parent link="base_link"/>
+    <child link="BL_wheel"/>
+    <origin xyz="0.2 -0.22 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" velocity="10"/>
+  </joint>
+
+  <link name="BL_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.00103" ixy="0" ixz="0"
+        iyy="0.00103" iyz="0"
+        izz="0.0016"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.05 0.05 0.05 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================================= -->
+  <!-- FRONT RIGHT WHEEL                                         -->
+  <!-- ========================================================= -->
+  <joint name="FRW" type="continuous">
+    <parent link="base_link"/>
+    <child link="FR_wheel"/>
+    <origin xyz="-0.2 0.22 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" velocity="10"/>
+  </joint>
+
+  <link name="FR_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.00103" ixy="0" ixz="0"
+        iyy="0.00103" iyz="0"
+        izz="0.0016"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.05 0.05 0.05 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================================= -->
+  <!-- BACK RIGHT WHEEL                                          -->
+  <!-- ========================================================= -->
+  <joint name="BRW" type="continuous">
+    <parent link="base_link"/>
+    <child link="BR_wheel"/>
+    <origin xyz="0.2 0.22 0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" velocity="10"/>
+  </joint>
+
+  <link name="BR_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia
+        ixx="0.00103" ixy="0" ixz="0"
+        iyy="0.00103" iyz="0"
+        izz="0.0016"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.05 0.05 0.05 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================================= -->
+  <!-- GAZEBO PLUGINS (URDF)                                     -->
+  <!-- ========================================================= -->
+  <gazebo>
+    <plugin
+      filename="gz-sim-diff-drive-system"
+      name="gz::sim::systems::DiffDrive">
+      <left_joint>FLW</left_joint>
+      <left_joint>BLW</left_joint>
+      <right_joint>FRW</right_joint>
+      <right_joint>BRW</right_joint>
+      <wheel_separation>0.44</wheel_separation>
+      <wheel_radius>0.08</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+
+    <plugin filename="RfidReader" name="gz_rfid_system::RfidReader">
+      <topic>/rfid/detections</topic>
+      <range_topic>/rfid/set_range</range_topic>
+      <tag_prefix>rfid_tag_</tag_prefix>
+      <max_range>1.5</max_range>
+      <update_rate>10.0</update_rate>
+    </plugin>
+  </gazebo>
+
+</robot>
