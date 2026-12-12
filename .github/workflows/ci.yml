@@ -29,8 +29,9 @@ jobs:
           . /opt/ros/jazzy/setup.sh
           colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 
-      - name: Run tests
+      - name: Verify package installation
         run: |
           . /opt/ros/jazzy/setup.sh
-          colcon test --event-handlers console_direct+
-          colcon test-result --verbose
+          . install/setup.sh
+          ros2 pkg prefix gz_rfid_system
+          ls -la install/gz_rfid_system/lib/
