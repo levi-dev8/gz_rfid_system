@@ -9,27 +9,28 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Install Gazebo Harmonic and build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y curl lsb-release gnupg
-          sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
-          echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
-          sudo apt-get update
-          sudo apt-get install -y gz-harmonic
-
-      - name: Build and test with ROS 2 Jazzy
-        uses: ros-tooling/action-ros-ci@v0.3
         with:
-          package-name: gz_rfid_system
-          target-ros2-distro: jazzy
-          colcon-defaults: |
-            {
-              "build": {
-                "cmake-args": ["-DCMAKE_BUILD_TYPE=Release"]
-              }
-            }
+          path: src/gz_rfid_system
+
+      - name: Install Gazebo Harmonic and ROS 2 dependencies
+        run: |
+          apt-get update
+          apt-get install -y ros-jazzy-ros-gz ros-jazzy-ament-cmake
+          rosdep update
+          rosdep install --from-paths src --ignore-src -r -y
+
+      - name: Build with colcon
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+      - name: Run tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose
