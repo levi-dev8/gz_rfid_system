@@ -1,3 +1,5 @@
+[![ROS 2 Jazzy CI](https://github.com/levi-dev8/gz_rfid_system/actions/workflows/ci.yml/badge.svg)](https://github.com/levi-dev8/gz_rfid_system/actions/workflows/ci.yml)
+
 # gz_rfid_system
 
 A lightweight, ROS-agnostic **Gazebo Sim** system plugin (`gz-sim`) for simulating RFID proximity tag detection, paired with a **ROS 2** (`ament_cmake` + `ros_gz_bridge`) wrapper for runtime range modification.
